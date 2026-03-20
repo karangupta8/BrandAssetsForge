@@ -99,8 +99,17 @@ const Index = () => {
           </span>
         </div>
         <div className="flex items-center gap-2">
-          <AnimatePresence mode="wait">
-            {zipReady ? (
+          <Button
+            onClick={handleGenerate}
+            disabled={generating}
+            variant={zipReady ? "secondary" : "default"}
+            className="gap-2 font-semibold"
+          >
+            <Zap className="h-4 w-4" />
+            {generating ? "Generating..." : zipReady ? "Regenerate" : "Generate All"}
+          </Button>
+          <AnimatePresence>
+            {zipReady && (
               <motion.div
                 key="download"
                 initial={{ scale: 0.8, opacity: 0 }}
@@ -110,17 +119,6 @@ const Index = () => {
                 <Button onClick={handleDownload} className="gap-2 font-semibold">
                   <Download className="h-4 w-4" />
                   Download ZIP
-                </Button>
-              </motion.div>
-            ) : (
-              <motion.div key="generate">
-                <Button
-                  onClick={handleGenerate}
-                  disabled={generating}
-                  className="gap-2 font-semibold"
-                >
-                  <Zap className="h-4 w-4" />
-                  {generating ? "Generating..." : "Generate All"}
                 </Button>
               </motion.div>
             )}
