@@ -91,9 +91,8 @@ export function ConfigPanel({
       {svgPreview && (
         <div className="flex items-center justify-center border-b border-border bg-secondary/30 p-4">
           <div
-            className="h-16 w-16"
+            className="flex h-16 w-16 items-center justify-center overflow-hidden [&>svg]:max-h-full [&>svg]:max-w-full [&>svg]:object-contain"
             dangerouslySetInnerHTML={{ __html: svgPreview }}
-            style={{ maxWidth: "100%", maxHeight: "100%" }}
           />
         </div>
       )}
