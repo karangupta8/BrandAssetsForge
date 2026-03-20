@@ -80,7 +80,57 @@ const Index = () => {
             BrandAssetsForge
           </span>
         </header>
-        <UploadZone onFileAccepted={handleUpload} />
+
+        <div className="mx-auto max-w-4xl px-6 pt-16 pb-8">
+          {/* Hero */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="mb-12 text-center"
+          >
+            <h1 className="mb-3 text-4xl font-bold tracking-tight text-foreground">
+              Every brand asset.<br />
+              <span className="text-primary">One SVG upload.</span>
+            </h1>
+            <p className="mx-auto max-w-xl text-lg text-muted-foreground">
+              Drop your SVG logo and instantly generate favicons, OG images, PWA icons,
+              Apple touch icons, Windows tiles, and more — all client-side, no uploads to any server.
+            </p>
+          </motion.div>
+
+          {/* Upload */}
+          <UploadZone onFileAccepted={handleUpload} />
+
+          {/* Feature grid */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.3 }}
+            className="mt-16 grid grid-cols-2 gap-4 sm:grid-cols-3"
+          >
+            {[
+              { icon: "🖼️", title: "Multi-size Logos", desc: "PNG, WebP & AVIF at every breakpoint" },
+              { icon: "⭐", title: "Favicons + ICO", desc: "16px, 32px PNGs bundled into .ico" },
+              { icon: "📱", title: "PWA & Maskable", desc: "Manifest-ready icons with safe-zone padding" },
+              { icon: "🍎", title: "Apple Touch", desc: "180×180 touch icon, ready to ship" },
+              { icon: "🪟", title: "Windows Tiles", desc: "Small, medium, wide & large tile sizes" },
+              { icon: "🔗", title: "OG & Twitter Cards", desc: "Social preview images at perfect dimensions" },
+            ].map((f) => (
+              <div
+                key={f.title}
+                className="rounded border border-border bg-card p-4 transition-colors hover:border-primary/30"
+              >
+                <span className="mb-2 block text-2xl">{f.icon}</span>
+                <h3 className="text-sm font-semibold text-foreground">{f.title}</h3>
+                <p className="mt-1 text-xs text-muted-foreground">{f.desc}</p>
+              </div>
+            ))}
+          </motion.div>
+
+          <p className="mt-10 text-center text-xs text-muted-foreground">
+            100% browser-based · No data leaves your machine · ZIP download with manifest.json
+          </p>
+        </div>
       </div>
     );
   }
