@@ -140,10 +140,15 @@ const Index = () => {
       {/* Top Bar */}
       <header className="flex items-center justify-between border-b border-border px-4 py-2">
         <div className="flex items-center gap-2">
-          <Hammer className="h-4 w-4 text-primary" />
-          <span className="text-sm font-bold tracking-tight text-foreground">
-            BrandAssetsForge
-          </span>
+          <button
+            onClick={() => { setSvgContent(null); setDarkSvgContent(null); setAssets([]); setZipReady(false); setZipBlob(null); }}
+            className="flex items-center gap-2 hover:opacity-70 transition-opacity"
+          >
+            <Hammer className="h-4 w-4 text-primary" />
+            <span className="text-sm font-bold tracking-tight text-foreground">
+              BrandAssetsForge
+            </span>
+          </button>
           <span className="ml-3 rounded bg-secondary px-2 py-0.5 font-mono text-[10px] text-muted-foreground">
             {assetCount} assets configured
           </span>
