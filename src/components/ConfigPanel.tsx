@@ -144,7 +144,7 @@ export function ConfigPanel({
           {/* Formats */}
           <Section title="Formats">
             <div className="space-y-2">
-              {(["png", "webp", "avif"] as const).map((fmt) => (
+              {(["png", "webp", "avif", "svg"] as const).map((fmt) => (
                 <label key={fmt} className="flex items-center gap-2">
                   <Checkbox
                     checked={config.formats[fmt]}

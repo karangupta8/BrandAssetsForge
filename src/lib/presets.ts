@@ -40,7 +40,7 @@ export const presets: Preset[] = [
     description: "Just logos and favicons in PNG",
     config: {
       ...defaultConfig,
-      formats: { png: true, webp: false, avif: false },
+      formats: { png: true, webp: false, avif: false, svg: false },
       openGraph: { ...defaultConfig.openGraph, enabled: false },
       twitter: { ...defaultConfig.twitter, enabled: false },
       pwa: { ...defaultConfig.pwa, enabled: false },

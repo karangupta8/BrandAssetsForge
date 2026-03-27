@@ -12,6 +12,7 @@ export interface AssetConfig {
     png: boolean;
     webp: boolean;
     avif: boolean;
+    svg: boolean;
   };
   openGraph: {
     enabled: boolean;
@@ -79,6 +80,7 @@ export const defaultConfig: AssetConfig = {
     png: true,
     webp: true,
     avif: false,
+    svg: false,
   },
   openGraph: {
     enabled: true,
