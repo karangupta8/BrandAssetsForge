@@ -343,7 +343,7 @@ export async function generateAssets(
 
 export function countAssets(config: AssetConfig): number {
   let count = 0;
-  const formatCount = [config.formats.png, config.formats.webp, config.formats.avif].filter(Boolean).length;
+  const formatCount = [config.formats.png, config.formats.webp, config.formats.avif, config.formats.svg].filter(Boolean).length;
 
   if (config.logo.enabled) count += config.logo.widths.length * formatCount;
   if (config.favicon.enabled) {

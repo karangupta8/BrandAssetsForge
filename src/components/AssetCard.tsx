@@ -28,7 +28,9 @@ export function AssetCard({ asset }: AssetCardProps) {
       ? "default"
       : asset.format === "webp"
         ? "secondary"
-        : "outline";
+        : asset.format === "svg"
+          ? "destructive"
+          : "outline";
 
   return (
     <div className="group flex flex-col overflow-hidden rounded border border-border bg-card transition-colors hover:border-primary/30">
