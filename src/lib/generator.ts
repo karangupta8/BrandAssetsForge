@@ -252,7 +252,7 @@ export async function generateAssets(
     progress("Generating square logos...");
     for (const size of config.square.sizes) {
       const canvas = renderToCanvas(img, size, size, bg);
-      const formatted = await generateForFormats(canvas, `logo_square_${size}`, "Square", config);
+      const formatted = await generateForFormats(canvas, `logo_square_${size}`, "Square", config, svgContent);
       assets.push(...formatted);
     }
   }
