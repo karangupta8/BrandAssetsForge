@@ -80,6 +80,7 @@ export const defaultConfig: AssetConfig = {
     png: true,
     webp: true,
     avif: false,
+    svg: false,
   },
   openGraph: {
     enabled: true,

@@ -90,11 +90,49 @@ async function blobToDataUrl(blob: Blob): Promise<string> {
   });
 }
 
+function generateSvgAtSize(
+  svgContent: string,
+  width: number,
+  height: number
+): GeneratedAsset {
+  // Parse and resize the SVG by setting width/height attributes
+  const parser = new DOMParser();
+  const doc = parser.parseFromString(svgContent, "image/svg+xml");
+  const svgEl = doc.documentElement;
+
+  // Preserve viewBox if it exists, otherwise set one from original dimensions
+  if (!svgEl.getAttribute("viewBox")) {
+    const origW = svgEl.getAttribute("width") || "100";
+    const origH = svgEl.getAttribute("height") || "100";
+    svgEl.setAttribute("viewBox", `0 0 ${parseFloat(origW)} ${parseFloat(origH)}`);
+  }
+
+  svgEl.setAttribute("width", String(width));
+  svgEl.setAttribute("height", String(height));
+
+  const serializer = new XMLSerializer();
+  const svgString = serializer.serializeToString(svgEl);
+  const blob = new Blob([svgString], { type: "image/svg+xml" });
+  const dataUrl = URL.createObjectURL(blob);
+
+  return {
+    name: "",
+    category: "",
+    width,
+    height,
+    format: "svg",
+    blob,
+    dataUrl,
+    size: blob.size,
+  };
+}
+
 async function generateForFormats(
   canvas: HTMLCanvasElement,
   baseName: string,
   category: string,
-  config: AssetConfig
+  config: AssetConfig,
+  svgContent?: string
 ): Promise<GeneratedAsset[]> {
   const assets: GeneratedAsset[] = [];
   const formats: string[] = [];
@@ -120,6 +158,17 @@ async function generateForFormats(
       // Format not supported by browser, skip
     }
   }
+
+  // SVG format
+  if (config.formats.svg && svgContent) {
+    const svgAsset = generateSvgAtSize(svgContent, canvas.width, canvas.height);
+    assets.push({
+      ...svgAsset,
+      name: `${baseName}.svg`,
+      category,
+    });
+  }
+
   return assets;
 }
 
