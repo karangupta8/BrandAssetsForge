@@ -12,6 +12,7 @@ export interface AssetConfig {
     png: boolean;
     webp: boolean;
     avif: boolean;
+    svg: boolean;
   };
   openGraph: {
     enabled: boolean;
