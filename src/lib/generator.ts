@@ -215,7 +215,7 @@ export async function generateAssets(
     for (const width of config.logo.widths) {
       const height = Math.round(width / ratio);
       const canvas = renderToCanvas(img, width, height, bg);
-      const formatted = await generateForFormats(canvas, `logo_${width}x${height}`, "Logo", config);
+      const formatted = await generateForFormats(canvas, `logo_${width}x${height}`, "Logo", config, svgContent);
       assets.push(...formatted);
     }
   }
