@@ -1,6 +1,6 @@
 # BrandAssetsForge
 
-> A modern, intuitive web application for managing and organizing brand assets with ease.
+> A modern web application for generating all relevant dimensions, file sizes and formats from a single logo vector file.
 
 [![Live Demo](https://img.shields.io/badge/demo-live-brightgreen)](https://brand-assets-forge.vercel.app)
 [![Built with React](https://img.shields.io/badge/built%20with-React-61DAFB?logo=react&logoColor=white)](https://react.dev)
@@ -10,6 +10,7 @@
 
 - [Overview](#overview)
 - [Features](#features)
+- [What Gets Generated](#what-gets-generated)
 - [Tech Stack](#tech-stack)
 - [Getting Started](#getting-started)
 - [Installation](#installation)
@@ -23,23 +24,66 @@
 
 ## 🎯 Overview
 
-**BrandAssetsForge** is a comprehensive brand asset management platform designed to help organizations centralize, organize, and distribute their brand materials. Whether you're managing logos, color palettes, typography guidelines, or marketing collateral, BrandAssetsForge provides a streamlined interface for efficient asset management and collaboration.
+**BrandAssetsForge** is a comprehensive brand asset generation tool designed to help you effortlessly generate all necessary dimensions, file formats, and sizes from a single SVG logo file. Whether you're building a web application, mobile app, PWA, or any digital product, this tool automatically creates optimized assets for every platform and use case.
+
+Simply upload your SVG logo, configure your preferences, and instantly get favicons, OG images, PWA icons, Apple touch icons, Windows tiles, multi-size logos, and more—all generated client-side with no server uploads.
 
 The application is deployed and live at [brand-assets-forge.vercel.app](https://brand-assets-forge.vercel.app).
 
 ## ✨ Features
 
-- **Asset Organization**: Organize brand assets into logical categories and collections
-- **Modern UI**: Clean, intuitive interface built with Shadcn UI components
+- **Multi-Format Support**: Generate PNG, WebP, AVIF, and SVG formats from your vector logo
+- **Responsive Logo Sizes**: Create logos at multiple widths with automatic aspect ratio preservation
+- **Favicon Generation**: Generate all favicon sizes (16x16, 32x32) with optional .ico file creation
+- **PWA Icons**: Create Progressive Web App icons with mask-safe zones and padding configuration
+- **Apple Touch Icons**: Generate iOS-ready 180×180 touch icons
+- **Windows Tiles**: Create Small (71×71), Medium (150×150), Wide (310×150), and Large (310×310) tiles
+- **Social Media**: Generate Open Graph and Twitter Card preview images at perfect dimensions
+- **Square Logos**: Create square logo variations at multiple sizes
+- **Maskable Icons**: Generate adaptive icons with configurable padding for modern Android devices
 - **Dark Mode Support**: Seamless theme switching with next-themes
 - **Responsive Design**: Works perfectly on desktop, tablet, and mobile devices
-- **Form Validation**: Robust form handling with React Hook Form and Zod validation
-- **Data Management**: Efficient state management with React Query
-- **File Handling**: Built-in support for handling and managing files with jszip
-- **Accessibility**: WCAG compliant UI components from Radix UI
-- **Real-time Feedback**: Toast notifications with Sonner
-- **Dynamic Charts**: Data visualization with Recharts
-- **Animation**: Smooth animations powered by Framer Motion
+- **Client-Side Processing**: All generation happens in your browser—no data leaves your machine
+- **Batch Download**: ZIP export with organized folder structure and manifest.json
+- **Form Validation**: Robust configuration with React Hook Form and Zod validation
+- **Real-time Feedback**: Progress tracking with animated feedback
+- **Dynamic Configuration**: Toggle asset types on/off, customize dimensions and formats on the fly
+
+## 🎨 What Gets Generated
+
+A typical generation from a single SVG produces:
+
+### Logos
+- 6 responsive sizes (94×94, 187×187, 374×374, 750×750, 1500×1500, 3000×3000)
+- PNG, WebP, and AVIF formats for each size
+- Optional SVG preservation
+
+### Favicons
+- 16×16 and 32×32 PNG files
+- Combined .ico file
+
+### Square Logos
+- 128×128, 256×256, 512×512 square variants
+- Multiple formats (PNG, WebP, AVIF)
+
+### Social Media
+- Open Graph image (1200×630)
+- Twitter Card (1200×600)
+
+### PWA Assets
+- 192×192, 256×256, 384×384, 512×512 icons
+- Optimized for Progressive Web Apps
+
+### Platform-Specific
+- **Apple**: 180×180 touch icon
+- **Android**: Maskable icons (192×192, 512×512) with safe-zone padding
+- **Windows**: Small, Medium, Wide, and Large tile designs
+
+### Output Format
+All assets are packaged into a single ZIP file with:
+- Organized folder structure by asset type
+- manifest.json with PWA configuration
+- Ready-to-use in your project
 
 ## 🛠️ Tech Stack
 
@@ -59,14 +103,16 @@ The application is deployed and live at [brand-assets-forge.vercel.app](https://
 - **React Hook Form**: Performant form library with minimal re-renders
 - **Zod**: TypeScript-first schema validation
 
+### Image & File Processing
+- **Canvas API**: Browser-native image rendering and conversion
+- **jszip**: ZIP file creation for batch exports
+- **React Dropzone**: File upload and drag-drop handling
+
 ### Additional Libraries
 - **React Router**: Client-side routing (v6.30)
 - **Next Themes**: Theme management (light/dark mode)
 - **Sonner**: Beautiful toast notifications
-- **Recharts**: Composable charting library
-- **jszip**: ZIP file manipulation for batch exports
 - **Date-fns**: Modern date utility library
-- **React Dropzone**: File upload handling
 - **React Resizable Panels**: Resizable UI panels
 - **Embla Carousel**: Carousel component library
 - **CMDk**: Command menu and command palette
@@ -185,15 +231,24 @@ yarn test:watch
 BrandAssetsForge/
 ├── src/                      # Source code
 │   ├── components/          # Reusable React components
+│   │   ├── UploadZone       # SVG upload handler
+│   │   ├── ConfigPanel      # Asset generation configuration
+│   │   ├── AssetGrid        # Generated assets display
+│   │   └── ProgressBar      # Generation progress tracking
 │   ├── pages/              # Page components
-│   ├── hooks/              # Custom React hooks
+│   │   └── Index.tsx       # Main application page
 │   ├── lib/                # Utility functions and helpers
+│   │   ├── generator.ts    # Asset generation engine
+│   │   ├── config.ts       # Configuration types and defaults
+│   │   ├── ico-generator   # ICO file creation
+│   │   └── zip-builder     # ZIP packaging utility
+│   ├── hooks/              # Custom React hooks
 │   ├── styles/             # Global styles
 │   └── App.tsx             # Main application component
 ├── public/                  # Static assets
 ├── vite.config.ts          # Vite configuration
 ├── tsconfig.json           # TypeScript configuration
-├── tailwind.config.js      # Tailwind CSS configuration
+├── tailwind.config.ts      # Tailwind CSS configuration
 ├── package.json            # Dependencies and scripts
 ├── eslint.config.mjs       # ESLint configuration
 └── README.md               # This file
@@ -237,6 +292,28 @@ Vite is configured with:
 - Lovable component tagging in development mode
 - Port 8080 for development server
 
+### Asset Generation Configuration
+
+The default configuration generates 30+ assets from a single SVG:
+
+```typescript
+{
+  logo: { enabled: true, widths: [94, 187, 374, 750, 1500, 3000] },
+  favicon: { enabled: true, sizes: [16, 32], ico: true },
+  formats: { png: true, webp: true, avif: false, svg: false },
+  openGraph: { enabled: true, width: 1200, height: 630 },
+  twitter: { enabled: true, width: 1200, height: 600 },
+  pwa: { enabled: true, sizes: [192, 256, 384, 512] },
+  apple: { enabled: true, size: 180 },
+  maskable: { enabled: true, sizes: [192, 512], padding: 0.2 },
+  windows: { enabled: true, tiles: { small: 71, medium: 150, wide: [310, 150], large: 310 } },
+  square: { enabled: true, sizes: [128, 256, 512] },
+  background: "transparent"
+}
+```
+
+All settings are fully customizable through the UI.
+
 ## 🌐 Language Composition
 
 - **TypeScript**: 97.6% - Primary language
@@ -245,9 +322,10 @@ Vite is configured with:
 
 ## 🔐 Security & Permissions
 
+- 100% client-side processing—no data is sent to any server
 - SSH keys and tokens are never committed
 - Environment variables should be stored in `.env.local`
-- Always use authentication when deploying
+- All file processing happens in your browser
 
 ## 🤝 Contributing
 
